@@ -1,20 +1,27 @@
-computer=int(input("Enter computer choice: "))
+import random
+
+computer=random.choice({-1,0,1})
 youstr=input("Enter your choice: ")
 youDict={"s":1,"w":-1,"g":0}
+reverseDict={1:"Snake",-1:"Water",0:"Gun"}
+
 you=youDict[youstr]
 
-
-if(computer == -1 and you ==1):
-    print("You Win")
-elif(computer == -1 and you==0):
-    print("You lose")
-if(computer == 1 and you ==-1):
-    print("You lose!")
-elif(computer == 1 and you == 0):
-    print("You win!")
-if(computer == 0 and  you ==-1):
-    print("you lose!")
-elif(computer == 0 and you ==-1):
-    print("You win")
+print(f"You chose {reverseDict[you]}\n computer chose {reverseDict[computer]}")
+if computer == you:
+    print("It's a draw")
 else:
-    print("Something went wrong")
+    if(computer == -1 and you ==1):
+        print("You Win")
+    elif(computer == -1 and you==0):
+        print("You lose")
+    if(computer == 1 and you ==-1):
+        print("You lose!")
+    elif(computer == 1 and you == 0):
+        print("You win!")
+    if(computer == 0 and  you ==-1):
+        print("you lose!")
+    elif(computer == 0 and you ==-1):
+        print("You win")
+    else:
+        print("Something went wrong")
